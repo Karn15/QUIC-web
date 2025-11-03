@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Revolutionize your workflows with AI-powered automation tools. Join the waiting list for early access.">
+    <title>Quic Task - Transform Your Productivity</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>Contact Us</h2>
+                <span class="close" onclick="closeModal('contactModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-box">
+                    <p><strong>Get in touch!</strong> We respond within 24 hours. Email: <a href="mailto:support@quictask.app">support@quictask.app</a></p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name <span class="required">*</span></label>
+                            <input type="text" id="contact-name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" id="contact-email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject <span class="required">*</span></label>
+                        <input type="text" id="contact-subject" placeholder="Brief description" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message <span class="required">*</span></label>
+                        <textarea id="contact-message" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <div class="form-message" id="contact-success"></div>
+                    <div class="form-message" id="contact-error"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>Help Center</h2>
+                <span class="close" onclick="closeModal('helpModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-box">
+                    <p><strong>Need help?</strong> Submit your query and we'll respond soon!</p>
+                </div>
+                <form class="help-form" id="helpForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name <span class="required">*</span></label>
+                            <input type="text" id="help-name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" id="help-email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Category <span class="required">*</span></label>
+                        <select id="help-category" required>
+                            <option value="">Select category</option>
+                            <option value="account">Account & Billing</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="integration">Integration Help</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Question <span class="required">*</span></label>
+                        <textarea id="help-question" placeholder="Describe your issue..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Query</button>
+                    <div class="form-message" id="help-success"></div>
+                    <div class="form-message" id="help-error"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms of Service</h2>
+                <span class="close" onclick="closeModal('termsModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="meta-info">
+                    <strong>Effective Date:</strong> 07/07/2025<br>
+                    <strong>Last Updated:</strong> 08/08/2025
+                </div>
+    
+                <h3>1. Introduction</h3>
+                <p>These Terms of Service ("the Agreement") govern your access to and use of the services provided by Code Matrixz ("we," "our," or "us"), including all related applications, websites and features provided by Code Matrixz (collectively, the "Service" or "Services"). By accessing or using our Services, you ("Customer" or "User") agree to comply with and be bound by these Terms of Service.</p>
+    
+                <h3>2. Eligibility</h3>
+                <p>By using the Service, you represent and warrant that you have the legal capacity to enter into this Agreement and that you are at least 18 years of age. If you are using the Services on behalf of an organisation, you confirm that you have the authority to bind that organisation to these Terms.</p>
+    
+                <h3>3. Services Provided</h3>
+                <p>Code Matrixz offers a task and project management tool designed to facilitate task organisation, project planning, collaboration and workflow optimisation ("Quic Task"). The Services include, but are not limited to, task creation, assignment, tracking, reporting, integrations with third-party tools and user management features.</p>
+    
+                <h3>4. User Accounts and Responsibilities</h3>
+                <p>To use certain features of the Service, you must create an account with us. You agree to provide accurate, current and complete information during the registration process and to update such information as necessary to maintain its accuracy.</p>
+                <ul>
+                    <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
+                    <li>You must notify us immediately of any unauthorised use of your account.</li>
+                    <li>You are solely responsible for all activities that occur under your account.</li>
+                    <li>You agree not to share your account credentials with any third party.</li>
+                </ul>
+    
+                <h3>5. Subscription and Payment</h3>
+                <p>Quic Task offers multiple subscription plans, including free and paid tiers. Each plan may have different features, limits, and pricing. By subscribing to a paid plan, you agree to pay all applicable fees, taxes and charges in accordance with the selected plan.</p>
+                <ul>
+                    <li><strong>Billing:</strong> Subscription fees are billed in advance on a monthly or annual basis.</li>
+                    <li><strong>Refunds:</strong> All subscription fees are non-refundable except as expressly stated.</li>
+                    <li><strong>Price Changes:</strong> We reserve the right to change subscription prices with 30 days' notice.</li>
+                    <li><strong>Automatic Renewal:</strong> Subscriptions automatically renew unless cancelled before the renewal date.</li>
+                </ul>
+    
+                <h3>6. Acceptable Use</h3>
+                <p>You agree not to misuse the Service or help anyone else do so. For example, you must not:</p>
+                <ul>
+                    <li>Use the Service for any illegal purpose or in violation of any laws.</li>
+                    <li>Upload or transmit viruses, malware, or any other malicious code.</li>
+                    <li>Attempt to gain unauthorised access to the Service or its related systems.</li>
+                    <li>Use the Service to send spam, phishing emails, or other unsolicited communications.</li>
+                    <li>Reverse engineer, decompile, or disassemble any part of the Service.</li>
+                </ul>
+    
+                <h3>7. Intellectual Property</h3>
+                <p>The Service and all of its original content (excluding content provided by users), features, and functionality are owned by Code Matrixz and are protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.</p>
+    
+                <h3>8. Data and Privacy</h3>
+                <p>Your use of the Service is also governed by our Privacy Policy. We collect, use, and protect your personal information as described in our Privacy Policy. By using the Service, you consent to our collection and use of your data.</p>
+    
+                <h3>9. Service Availability</h3>
+                <p>While we strive to provide continuous, uninterrupted service, we do not guarantee that the Service will always be available or error-free. We may suspend or terminate the Service for maintenance, updates, or other reasons at our discretion.</p>
+    
+                <h3>10. Limitation of Liability</h3>
+                <p>To the maximum extent permitted by law, Code Matrixz shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, use, goodwill, or other intangible losses resulting from your use of the Service.</p>
+    
+                <h3>11. Indemnification</h3>
+                <p>You agree to indemnify and hold harmless Code Matrixz, its affiliates, officers, agents, and employees from any claims, damages, losses, liabilities, and expenses arising out of or related to your use of the Service or violation of these Terms.</p>
+    
+                <h3>12. Termination</h3>
+                <p>Either party may terminate this Agreement at any time by providing written notice. Upon termination:</p>
+                <ul>
+                    <li>Your access to the Service will be suspended immediately.</li>
+                    <li>You will no longer have access to any data stored within the Service unless you request a data export within 30 days.</li>
+                    <li>All outstanding fees and charges remain payable.</li>
+                    <li>Provisions that by their nature should survive termination shall continue to apply.</li>
+                </ul>
+    
+                <h3>13. Changes to Terms</h3>
+                <p>We reserve the right to modify these Terms at any time. We will notify users of any material changes via email or through the Service. Continued use of the Service after changes constitutes acceptance of the modified Terms.</p>
+    
+                <h3>14. Governing Law</h3>
+                <p>These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Code Matrixz operates, without regard to its conflict of law provisions.</p>
+    
+                <h3>15. Contact Information</h3>
+                <p>If you have any questions about these Terms of Service, please contact us at:</p>
+                <ul>
+                    <li><strong>Email:</strong> legal@codematrixz.com</li>
+                    <li><strong>Support:</strong> support@quictask.app</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+<!-- Privacy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <span class="close" onclick="closeModal('privacyModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="meta-info">
+                    <strong>Effective Date:</strong> 07/07/2025<br>
+                    <strong>Last Updated:</strong> 09/09/2025
+                </div>
+    
+                <p>At Code Matrixz, we respect and protect your privacy. This Privacy Policy explains how we collect, use, store and disclose your personal information when you use our task and project management tools and services ("the Service").</p>
+    
+                <h3>1. Information We Collect</h3>
+                
+                <p><strong>1.1 Personal Information</strong></p>
+                <p>Information that can identify you, such as:</p>
+                <ul>
+                    <li>Name, email address, and contact information</li>
+                    <li>Billing information and payment details</li>
+                    <li>Account credentials and authentication information</li>
+                    <li>Profile information (including photo and job title)</li>
+                    <li>Communication preferences</li>
+                </ul>
+    
+                <p><strong>1.2 Usage Data</strong></p>
+                <p>Non-personally identifiable information about how you interact with the Service:</p>
+                <ul>
+                    <li>Log data (IP addresses, browser type, device information)</li>
+                    <li>Usage patterns and feature interactions</li>
+                    <li>Performance and diagnostic data</li>
+                    <li>Cookies and similar tracking technologies</li>
+                    <li>Time stamps and session duration</li>
+                </ul>
+    
+                <p><strong>1.3 Content You Provide</strong></p>
+                <ul>
+                    <li>Tasks, projects, and notes you create</li>
+                    <li>Files and attachments you upload</li>
+                    <li>Comments and communications within the Service</li>
+                    <li>Integrations with third-party services</li>
+                </ul>
+    
+                <h3>2. How We Use Your Information</h3>
+                <p>We use your personal information for the following purposes:</p>
+                <ul>
+                    <li><strong>Service Delivery:</strong> To provide, maintain and improve the Service.</li>
+                    <li><strong>Account Management:</strong> To create and manage your account.</li>
+                    <li><strong>Payment Processing:</strong> To process transactions and manage billing.</li>
+                    <li><strong>Communication:</strong> To communicate with you regarding your account, updates, and promotional offers.</li>
+                    <li><strong>Personalization:</strong> To customise your experience with the Service.</li>
+                    <li><strong>Analytics:</strong> To monitor and analyse usage trends for the Service.</li>
+                    <li><strong>Customer Support:</strong> To respond to your inquiries and provide assistance.</li>
+                    <li><strong>Legal Compliance:</strong> To comply with legal obligations and enforce our policies.</li>
+                    <li><strong>Security:</strong> To detect, prevent, and address fraud and security issues.</li>
+                </ul>
+    
+                <h3>3. How We Share Your Information</h3>
+                <p>We do not sell your personal information. We may share your information in the following circumstances:</p>
+                <ul>
+                    <li><strong>With Your Consent:</strong> When you explicitly authorise us to share your information.</li>
+                    <li><strong>Service Providers:</strong> With third-party vendors who help us operate the Service (e.g., hosting, payment processing, analytics).</li>
+                    <li><strong>Team Members:</strong> With other users in your workspace as necessary for collaboration.</li>
+                    <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and the rights of others.</li>
+                    <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets.</li>
+                </ul>
+    
+                <h3>4. Data Security</h3>
+                <p>We take reasonable steps to protect your personal information from unauthorised access, loss or alteration:</p>
+                <ul>
+                    <li>Industry-standard encryption for data in transit and at rest</li>
+                    <li>Regular security audits and vulnerability assessments</li>
+                    <li>Access controls and authentication measures</li>
+                    <li>Employee training on data protection</li>
+                    <li>Incident response and breach notification procedures</li>
+                </ul>
+                <p>However, no method of data transmission over the internet is completely secure, and we cannot guarantee absolute security.</p>
+    
+                <h3>5. Data Retention</h3>
+                <p>We retain your personal information for as long as necessary to:</p>
+                <ul>
+                    <li>Provide the Service to you</li>
+                    <li>Comply with legal obligations</li>
+                    <li>Resolve disputes and enforce agreements</li>
+                    <li>Maintain business records</li>
+                </ul>
+                <p>You may request deletion of your data at any time, subject to legal retention requirements.</p>
+    
+                <h3>6. Your Rights and Choices</h3>
+                <p>You have the following rights regarding your personal information:</p>
+                <ul>
+                    <li><strong>Access:</strong> You may request access to the personal data we hold about you.</li>
+                    <li><strong>Correction:</strong> You may correct or update any inaccurate personal data.</li>
+                    <li><strong>Deletion:</strong> You may request that we delete your personal data, subject to applicable laws.</li>
+                    <li><strong>Portability:</strong> You may request a copy of your data in a structured, machine-readable format.</li>
+                    <li><strong>Opt-Out:</strong> You may opt out of marketing communications at any time.</li>
+                    <li><strong>Restriction:</strong> You may request that we restrict processing of your data in certain circumstances.</li>
+                </ul>
+                <p>To exercise these rights, please contact us at privacy@codematrixz.com.</p>
+    
+                <h3>7. Cookies and Tracking Technologies</h3>
+                <p>We use cookies and similar technologies to:</p>
+                <ul>
+                    <li>Remember your preferences and settings</li>
+                    <li>Authenticate your account</li>
+                    <li>Analyse usage patterns and improve the Service</li>
+                    <li>Deliver personalised content and advertising</li>
+                </ul>
+                <p>You can control cookies through your browser settings, but disabling cookies may limit some functionality of the Service.</p>
+    
+                <h3>8. Third-Party Services</h3>
+                <p>The Service may contain links to third-party websites or integrate with third-party services. We are not responsible for the privacy practices of these third parties. Please review their privacy policies before providing any information.</p>
+    
+                <h3>9. Children's Privacy</h3>
+                <p>The Service is not intended for children under the age of 13 (or 16 in the European Union). We do not knowingly collect personal information from children. If we learn that we have collected information from a child, we will delete it immediately.</p>
+    
+                <h3>10. International Data Transfers</h3>
+                <p>Your information may be transferred to and processed in countries other than your own. We ensure that appropriate safeguards are in place to protect your data in accordance with applicable data protection laws.</p>
+    
+                <h3>11. Changes to This Privacy Policy</h3>
+                <p>We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website and, where appropriate, sending you an email notification. Your continued use of the Service after such changes constitutes acceptance of the updated policy.</p>
+    
+                <h3>12. Contact Us</h3>
+                <p>If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
+                <ul>
+                    <li><strong>Email:</strong> privacy@codematrixz.com</li>
+                    <li><strong>Support:</strong> support@quictask.app</li>
+                    <li><strong>Data Protection Officer:</strong> dpo@codematrixz.com</li>
+                </ul>
+    
+                <h3>13. GDPR Compliance (For EU Users)</h3>
+                <p>If you are located in the European Union, you have additional rights under the General Data Protection Regulation (GDPR):</p>
+                <ul>
+                    <li>Right to object to processing</li>
+                    <li>Right to withdraw consent</li>
+                    <li>Right to lodge a complaint with a supervisory authority</li>
+                    <li>Right to be informed about data breaches</li>
+                </ul>
+    
+                <h3>14. California Privacy Rights (CCPA)</h3>
+                <p>California residents have additional rights under the California Consumer Privacy Act, including the right to know what personal information is collected, the right to delete personal information, and the right to opt-out of the sale of personal information.</p>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- About Us Modal -->
+<div id="aboutModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>About Us</h2>
+            <span class="close" onclick="closeModal('aboutModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <h3>Our Story</h3>
+            <p>At Code Matrixz, we are driven by a simple but powerful mission: to help teams organise, plan and execute work with clarity and confidence.</p>
+            
+            <p>Founded in 2025, our journey began with a deep understanding of the challenges modern teams face in managing tasks, tracking progress and collaborating across functions. We set out to create a solution that simplifies complex workflows while fostering transparency and accountability.</p>
+            
+            <p>Our task and project management platform — Quic Task — is used by teams of all sizes, from startups to global enterprises, to align work, accelerate delivery and drive results. Backed by innovation, integrity and a commitment to our customers, we're proud to be helping businesses around the world do their best work.</p>
+            
+            <h3>Our Values</h3>
+            <ul>
+                <li><strong>User-first:</strong> Every feature we build starts with the user experience in mind.</li>
+                <li><strong>Simplicity in design:</strong> Complexity doesn't have to be confusing.</li>
+                <li><strong>Collaboration over isolation:</strong> We succeed when our users succeed together.</li>
+                <li><strong>Innovation:</strong> We're constantly pushing boundaries and exploring new ways to make work more efficient.</li>
+                <li><strong>Integrity:</strong> We're committed to transparency and honest communication.</li>
+            </ul>
+            
+            <h3>Our Team</h3>
+            <p>We're a diverse team of designers, developers, product managers and customer success specialists who are passionate about building tools that make a difference.</p>
+            
+            <h3>Our Impact</h3>
+            <p>Since our launch, Quic Task has helped thousands of teams:</p>
+            <ul>
+                <li>Save millions of hours through automation</li>
+                <li>Complete projects 40% faster on average</li>
+                <li>Improve team communication and collaboration</li>
+                <li>Reduce missed deadlines and forgotten tasks</li>
+            </ul>
+            
+            <div class="info-box" style="margin-top: 30px;">
+                <p><strong>Want to learn more or join our team?</strong><br>
+                Visit our <a href="#">Careers page</a> or <a onclick="closeModal('aboutModal'); openModal('contactModal')">Contact Us</a> directly.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Blog Modal -->
+<div id="blogModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Blog</h2>
+            <span class="close" onclick="closeModal('blogModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p>Stay updated with the latest insights, tips and news from Quic Task. Explore our latest blog posts below.</p>
+
+            <!-- Blog Post 1 -->
+            <div class="info-box">
+                <h3>10 Productivity Hacks Every Team Should Know in 2025</h3>
+                <div class="meta-info">
+                    <strong>Published:</strong> October 10, 2025 | <strong>Category:</strong> Productivity | <strong>Reading Time:</strong> 5 min
+                </div>
+                <p>Discover the top productivity strategies that successful teams are using to stay ahead. From AI automation to effective time blocking, learn how to maximize your team's output without burning out.</p>
+                <p><strong>Key Takeaways:</strong></p>
+                <ul>
+                    <li>Use AI tools to automate repetitive tasks</li>
+                    <li>Implement the 2-minute rule for quick wins</li>
+                    <li>Leverage time blocking for deep work</li>
+                    <li>Set clear priorities with the Eisenhower Matrix</li>
+                    <li>Schedule regular team sync-ups</li>
+                </ul>
+            </div>
+
+            <!-- Blog Post 2 -->
+            <div class="info-box">
+                <h3>The Ultimate Guide to Remote Team Collaboration</h3>
+                <div class="meta-info">
+                    <strong>Published:</strong> October 5, 2025 | <strong>Category:</strong> Remote Work | <strong>Reading Time:</strong> 8 min
+                </div>
+                <p>Remote work is here to stay. Learn how to build a thriving remote team culture with the right tools, communication strategies and best practices that keep everyone connected and productive.</p>
+                <p><strong>Topics Covered:</strong></p>
+                <ul>
+                    <li>Choosing the right collaboration tools</li>
+                    <li>Setting up effective communication channels</li>
+                    <li>Managing time zones and async work</li>
+                    <li>Building trust in remote teams</li>
+                    <li>Creating a virtual office culture</li>
+                </ul>
+            </div>
+
+            <!-- Blog Post 3 -->
+            <div class="info-box">
+                <h3>How AI is Transforming Project Management</h3>
+                <div class="meta-info">
+                    <strong>Published:</strong> September 28, 2025 | <strong>Category:</strong> AI & Technology | <strong>Reading Time:</strong> 6 min
+                </div>
+                <p>Artificial Intelligence is revolutionizing how we manage projects. Explore how AI-powered features like smart scheduling, predictive analytics and automated workflows are changing the game for project managers.</p>
+                <p><strong>AI Features Explained:</strong></p>
+                <ul>
+                    <li>Predictive task completion times</li>
+                    <li>Automated task assignment based on team capacity</li>
+                    <li>Smart deadline suggestions</li>
+                    <li>Natural language task creation</li>
+                    <li>Intelligent priority recommendations</li>
+                </ul>
+            </div>
+
+            <!-- Blog Post 4 -->
+            <div class="info-box">
+                <h3>Kanban vs Gantt: Which Project View is Right for Your Team?</h3>
+                <div class="meta-info">
+                    <strong>Published:</strong> September 20, 2025 | <strong>Category:</strong> Project Management | <strong>Reading Time:</strong> 7 min
+                </div>
+                <p>Confused about whether to use Kanban boards or Gantt charts? This comprehensive guide breaks down the pros and cons of each method and helps you choose the best approach for your projects.</p>
+                <p><strong>Comparison Highlights:</strong></p>
+                <ul>
+                    <li><strong>Kanban:</strong> Best for continuous workflow and agile teams</li>
+                    <li><strong>Gantt:</strong> Ideal for complex projects with dependencies</li>
+                    <li><strong>When to use both:</strong> Hybrid approaches for maximum flexibility</li>
+                    <li>Real-world examples from successful teams</li>
+                </ul>
+            </div>
+
+            <!-- Blog Post 5 -->
+            <div class="info-box">
+                <h3>5 Common Project Management Mistakes and How to Avoid Them</h3>
+                <div class="meta-info">
+                    <strong>Published:</strong> September 15, 2025 | <strong>Category:</strong> Best Practices | <strong>Reading Time:</strong> 5 min
+                </div>
+                <p>Even experienced project managers make mistakes. Learn about the most common pitfalls in project management and discover practical strategies to avoid them before they impact your team's success.</p>
+                <p><strong>Mistakes Covered:</strong></p>
+                <ul>
+                    <li>Overcommitting to unrealistic deadlines</li>
+                    <li>Poor communication with stakeholders</li>
+                    <li>Ignoring team capacity and burnout</li>
+                    <li>Lack of clear project documentation</li>
+                    <li>Not adapting to changes quickly enough</li>
+                </ul>
+            </div>
+
+            <!-- Blog Post 6 -->
+            <div class="info-box">
+                <h3>Building High-Performance Teams: Lessons from Top Companies</h3>
+                <div class="meta-info">
+                    <strong>Published:</strong> September 8, 2025 | <strong>Category:</strong> Team Management | <strong>Reading Time:</strong> 10 min
+                </div>
+                <p>What makes a team truly high-performing? We interviewed leaders from top tech companies to uncover the secrets behind building teams that consistently deliver exceptional results.</p>
+                <p><strong>Key Insights:</strong></p>
+                <ul>
+                    <li>Hiring for cultural fit and skills balance</li>
+                    <li>Creating psychological safety</li>
+                    <li>Implementing continuous feedback loops</li>
+                    <li>Celebrating wins and learning from failures</li>
+                    <li>Investing in professional development</li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="margin-top: 40px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border: none; padding: 30px; border-radius: 12px;">
+                <h3 style="color: white; margin-top: 0;">Subscribe to Our Newsletter</h3>
+                <p style="color: white; opacity: 0.95;">Get the latest productivity tips, product updates, and exclusive content delivered to your inbox every week.</p>
+                <form style="display: flex; gap: 12px; margin-top: 20px;">
+                    <input type="email" placeholder="Enter your email" style="flex: 1; padding: 14px; border-radius: 8px; border: none;">
+                    <button type="submit" class="submit-btn" style="background: #1D1D1F; margin: 0;">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <p><strong>Want to contribute?</strong><br>
+                We're always looking for guest writers! If you have insights to share about productivity, project management, or team collaboration, reach out to us at <a href="mailto:blog@codematrixz.com">blog@codematrixz.com</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <!-- Header -->
+<header>
+    <nav>
+        <a href="#" class="adaptive-logo">
+          <img src="mkdir.image/Quic Task.png" alt="Quic" style="max-width: 180px; height: auto;">  
+        </a>
+        
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li class="dropdown">
+                <button class="dropdown-toggle">
+                    Products <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <div class="dropdown-title"></div>
+                    <ul>
+                        <li><a href="#manage-projects">Manage projects</a></li>
+                        <li><a href="#resource-report">Resource and report</a></li>
+                        <li><a href="#improve-profitability">Improve profitability</a></li>
+                        <li><a href="#integrate-apps">Integrate your apps</a></li>
+                        <li><a href="#task-automation">Task automation</a></li>
+                        <li><a href="#team-collaboration">Team collaboration</a></li>
+                        <li><a href="#time-tracking">Time tracking</a></li>
+                        <li><a href="#reporting-analytics">Reporting & Analytics</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="dropdown">
+                <button class="dropdown-toggle">
+                    Solutions <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <div class="dropdown-title"></div>
+                    <ul>
+                        <li><a href="#marketing-agency">Marketing agency</a></li>
+                        <li><a href="#consulting-services">Consulting services</a></li>
+                        <li><a href="#it-services">IT services</a></li>
+                        <li><a href="#architecture-engineering">Architecture & Engineering</a></li>
+                        <li><a href="#marketing-teams">Marketing teams</a></li>
+                        <li><a href="#product-teams">Product teams</a></li>
+                        <li><a href="#professional-services">Professional services</a></li>
+                        <li><a href="#project-planning">Project planning</a></li>
+                        <li><a href="#work-management">Work management</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="dropdown">
+                <button class="dropdown-toggle">
+                    Quic Task AI <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <div class="dropdown-title"></div>
+                    <ul>
+                        <li><a href="#manage-clients">Manage clients</a></li>
+                        <li><a href="#client-work">Take in client work</a></li>
+                        <li><a href="#manage-projects">Manage projects</a></li>
+                        <li><a href="#unify-tickets">Unify projects and tickets</a></li>
+                        <li><a href="#reduce-work">Reduce repetitive work</a></li>
+                        <li><a href="#client-feedback">Get client feedback</a></li>
+                        <li><a href="#AI-Analytics">Get AI-Analytics</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#waitlist" class="nav-cta">Join the Moment</a></li>
+            <li>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-cog" id="themeIcon"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content scroll-animate">
+            <div class="hero-badge">
+                <i class="fas fa-sparkles"></i> AI-Powered Productivity
+            </div>
+            <h1>Transform Your Productivity</h1>
+            <p>Revolutionize your workflows with AI-powered automation tools. Streamline tasks, boost efficiency and achieve more with intelligent automation.</p>
+            <div class="cta-group">
+                <a href="#waitlist" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Join the Moment
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Watch Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+<!-- Mockup Cards -->
+<section class="mockup-section">
+    <div class="mockup-container">
+        <div class="mockup-card scroll-animate">
+            <div class="mockup-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Smart Task Management</h3>
+            <p>Organize tasks with priorities, tags and custom fields. Quic Task adapts to your workflow effortlessly.</p>
+        </div>
+        <div class="mockup-card scroll-animate">
+            <div class="mockup-icon"><i class="fas fa-users"></i></div>
+            <h3>Team Collaboration</h3>
+            <p>Real-time updates, comments, and file sharing keep your team in sync across Quic Task.</p>
+        </div>
+        <div class="mockup-card scroll-animate">
+            <div class="mockup-icon"><i class="fas fa-chart-bar"></i></div>
+            <h3>Analytics & Insights</h3>
+            <p>Track progress with powerful dashboards and reports. Quic Task helps you make data-driven decisions.</p>
+        </div>
+    </div>
+</section>
+
+   <!-- Features Section -->
+<div class="features-showcase" id="features">
+    <div class="section-header-features scroll-animate">
+        <h2>Comprehensive Features for Modern Teams</h2>
+        <p>Hover over cards to explore each feature in detail</p>
+    </div>
+    <div class="feature-cards-grid">
+        
+        <!-- Card 1: Task & Project Management (Top Left) -->
+        <div class="feature-card scroll-animate">
+            <div class="feature-card-icon"><i class="fas fa-tasks"></i></div>
+            <h3>Task & Project Management</h3>
+            <p class="feature-card-subtitle">Hover to learn more</p>
+            <div class="tooltip-backdrop"></div>
+            <div class="feature-tooltip">
+                <h4>Project Organization</h4>
+                <ul>
+                    <li><strong>Boards:</strong> Kanban and list views</li>
+                    <li><strong>Gantt Charts:</strong> Timeline visualization</li>
+                    <li><strong>Custom Fields:</strong> Tailor your tasks</li>
+                    <li><strong>Milestones:</strong> Track key achievements</li>
+                    <li><strong>Dependencies:</strong> Link related tasks</li>
+                    <li><strong>Templates:</strong> Reusable workflows</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 2: Time Management (Top Center) -->
+        <div class="feature-card scroll-animate">
+            <div class="feature-card-icon"><i class="fas fa-clock"></i></div>
+            <h3>Time Management</h3>
+            <p class="feature-card-subtitle">Hover to learn more</p>
+            <div class="tooltip-backdrop"></div>
+            <div class="feature-tooltip">
+                <h4>Time Tracking</h4>
+                <ul>
+                    <li><strong>Time Logs:</strong> Track work hours</li>
+                    <li><strong>Timesheets:</strong> Weekly summaries</li>
+                    <li><strong>Estimates:</strong> Set time budgets</li>
+                    <li><strong>Reports:</strong> Analyze productivity</li>
+                    <li><strong>Billing:</strong> Track billable hours</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 3: Notifications (Top Right) -->
+        <div class="feature-card scroll-animate">
+            <div class="feature-card-icon"><i class="fas fa-bell"></i></div>
+            <h3>Notifications</h3>
+            <p class="feature-card-subtitle">Hover to learn more</p>
+            <div class="tooltip-backdrop"></div>
+            <div class="feature-tooltip">
+                <h4>Stay Informed</h4>
+                <ul>
+                    <li><strong>Real-time Alerts:</strong> Instant updates</li>
+                    <li><strong>Email Digests:</strong> Daily summaries</li>
+                    <li><strong>Push Notifications:</strong> Mobile alerts</li>
+                    <li><strong>Custom Rules:</strong> Personalized settings</li>
+                    <li><strong>@Mentions:</strong> Direct notifications</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 4: Collaboration (Bottom Left) -->
+        <div class="feature-card scroll-animate">
+            <div class="feature-card-icon"><i class="fas fa-users"></i></div>
+            <h3>Collaboration</h3>
+            <p class="feature-card-subtitle">Hover to learn more</p>
+            <div class="tooltip-backdrop"></div>
+            <div class="feature-tooltip">
+                <h4>Team Communication</h4>
+                <ul>
+                    <li><strong>Real-Time:</strong> Live collaboration</li>
+                    <li><strong>Comments:</strong> Task discussions</li>
+                    <li><strong>Files:</strong> Easy sharing</li>
+                    <li><strong>Mentions:</strong> Tag teammates</li>
+                    <li><strong>Guest Access:</strong> External users</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 5: User Interface (Bottom Center) -->
+        <div class="feature-card scroll-animate">
+            <div class="feature-card-icon"><i class="fas fa-desktop"></i></div>
+            <h3>User Interface</h3>
+            <p class="feature-card-subtitle">Hover to learn more</p>
+            <div class="tooltip-backdrop"></div>
+            <div class="feature-tooltip">
+                <h4>Beautiful & Intuitive</h4>
+                <ul>
+                    <li><strong>Modern Design:</strong> Clean interface</li>
+                    <li><strong>Dark Mode:</strong> Easy on eyes</li>
+                    <li><strong>Responsive:</strong> Works everywhere</li>
+                    <li><strong>Customizable:</strong> Your preferences</li>
+                    <li><strong>Accessible:</strong> For everyone</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 6: Unlock More Features (Bottom Right) -->
+        <div class="feature-card unlock-card scroll-animate">
+            <div class="feature-card-icon"><i class="fas fa-lock"></i></div>
+            <h3>Unlock More Features</h3>
+            <p>Contact us to discover all features:<br>Search & Filter • Integrations • Security • Reporting • Mobile Apps • API Access</p>
+            <div class="tooltip-backdrop"></div>
+            <div class="feature-tooltip">
+                <h4>Premium Features</h4>
+                <ul>
+                    <li><strong>Unlock for More:</strong> Contact Our Team </li>
+                   
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- Phone Showcase -->
+    <section class="phone-showcase">
+        <div class="showcase-grid">
+            <div class="phone-mockup scroll-animate">
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="screen-content">
+                            <div class="screen-header">
+                                <div class="screen-time">9:41 AM</div>
+                                <div class="screen-title">Quic Task</div>
+                                <div class="screen-subtitle">Today's Tasks</div>
+                            </div>
+                            <div class="task-list">
+                                <div class="task-item">
+                                    <div class="task-checkbox"></div>
+                                    <div class="task-text">Review project proposals</div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="task-checkbox"></div>
+                                    <div class="task-text">Team standup meeting</div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="task-checkbox"></div>
+                                    <div class="task-text">Update client dashboard</div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="task-checkbox"></div>
+                                    <div class="task-text">Prepare quarterly report</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="showcase-content scroll-animate">
+                <h2>Beautiful List & Board Layouts</h2>
+                <p>Select a layout that perfectly matches your project. Quic Task offers Kanban boards and sectioned lists to suit your workflow.</p>
+                <p>Stay focused on what matters. Add tasks from different projects to your daily view and get things done efficiently!</p>
+                <ul class="feature-list">
+                    <li>Drag and drop interface</li>
+                    <li>Swipe actions for quick edits</li>
+                    <li>Subtasks and attachments</li>
+                    <li>Enhanced Focus Timer</li>
+                    <li>Dark mode support</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap-section">
+        <div class="roadmap-header">
+            <h2>Roadmap</h2>
+            <p>Quic Task becomes even better with each new release</p>
+        </div>
+    
+        <div class="roadmap-timeline">
+            <div class="roadmap-items">
+                <!-- First Row (Top) - Completed Items -->
+                <div class="roadmap-item">
+                    <div class="roadmap-marker completed"></div>
+                    <h4>Board Layout</h4>
+                    <p>Kanban-style boards</p>
+                </div>
+    
+                <div class="roadmap-item">
+                    <div class="roadmap-marker completed"></div>
+                    <h4>Notifications</h4>
+                    <p>Smart reminders</p>
+                </div>
+    
+                <div class="roadmap-item">
+                    <div class="roadmap-marker completed"></div>
+                    <h4>Widgets</h4>
+                    <p>Home screen widgets</p>
+                </div>
+    
+                <!-- Second Row (Bottom) - Upcoming Items -->
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <h4>Sharing Projects</h4>
+                    <p>Team collaboration</p>
+                </div>
+    
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <h4>Task Comments</h4>
+                    <p>Discussion threads</p>
+                </div>
+    
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <h4>Rich Text Editor</h4>
+                    <p>Markdown support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-header scroll-animate">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Choose the perfect plan for your needs. Always know what you'll pay.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card scroll-animate-left">
+                <h3 class="plan-name">Starter</h3>
+                <p class="plan-description">Perfect for individuals getting started</p>
+                <div class="plan-price">
+                    $29<span>/month</span>
+                </div>
+                <ul class="plan-features">
+                    <li>Up to 5 team members</li>
+                    <li>10 GB storage</li>
+                    <li>Basic AI automation</li>
+                    <li>Email support</li>
+                    <li>Basic analytics</li>
+                </ul>
+                <a href="#waitlist" class="plan-button secondary">Get Started</a>            </div>
+
+            <div class="pricing-card featured scroll-animate-scale">
+                <h3 class="plan-name">Professional</h3>
+                <p class="plan-description">For professionals and growing teams</p>
+                <div class="plan-price">
+                    $79<span>/month</span>
+                </div>
+                <ul class="plan-features">
+                    <li>Up to 25 team members</li>
+                    <li>100 GB storage</li>
+                    <li>Advanced AI automation</li>
+                    <li>Priority support 24/7</li>
+                    <li>Advanced analytics</li>
+                    <li>Custom integrations</li>
+                    <li>API access</li>
+                </ul>
+                <a href="#waitlist" class="plan-button primary">Start Free Trial</a>
+            </div>
+
+            <div class="pricing-card scroll-animate-right">
+                <h3 class="plan-name">Enterprise</h3>
+                <p class="plan-description">For large organizations with custom needs</p>
+                <div class="plan-price">
+                    Custom
+                </div>
+                <ul class="plan-features">
+                    <li>Unlimited team members</li>
+                    <li>Unlimited storage</li>
+                    <li>Full AI automation suite</li>
+                    <li>Dedicated account manager</li>
+                    <li>Custom analytics</li>
+                    <li>White-label options</li>
+                    <li>SLA guarantee</li>
+                    <li>On-premise deployment</li>
+                </ul>
+<a href="#waitlist" class="plan-button secondary">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-header scroll-animate">
+            <h2>Voices of Our Beta Community</h2>
+            <p>Authentic Feedback from Teams Streamlining Their Processes.</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card scroll-animate-left">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">AS</div>
+                    <div class="testimonial-info">
+                        <h4>Aadhya Sree</h4>
+                        <p>Product Manager, TechFlow</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-text">
+                    The AI automation saved us 10+ hours weekly. Went from chaos to clarity in two weeks!
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">D</div>
+                    <div class="testimonial-info">
+                        <h4>Dhruv</h4>
+                        <p>CEO, StartupHub</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-text">
+                    Powerful yet simple. Time tracking helped optimize our workflow. Best investment this year!
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate-right">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">JD</div>
+                    <div class="testimonial-info">
+                        <h4>John David</h4>
+                        <p>Operations Director, CloudSync</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-text">
+                    Tried other platforms - nothing compares. Real-time collaboration keeps us synchronized. 40% productivity boost!
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate-left">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">H</div>
+                    <div class="testimonial-info">
+                        <h4>Hasan</h4>
+                        <p>Engineering Lead, DevStack</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-text">
+                    API integration is fantastic! Connected GitHub, Slack. Custom workflows eliminated manual work!
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">SK</div>
+                    <div class="testimonial-info">
+                        <h4>Saran Kumar</h4>
+                        <p>Marketing Director, BrandWave</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-text">
+                    Board views and task dependencies make complex campaigns manageable. Customizable workspace is perfect!
+                </div>
+            </div>
+
+            <div class="testimonial-card scroll-animate-right">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">M</div>
+                    <div class="testimonial-info">
+                        <h4>Mira</h4>
+                        <p>Freelance Designer</p>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-text">
+                    Smart scheduling keeps multiple client projects organized. File embedding perfect for sharing mockups!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme Preview Section -->
+    <section class="theme-preview-section">
+        <div class="preview-container">
+            <div class="preview-header scroll-animate">
+                <h2>Choose Your Perfect Theme</h2>
+                <p>Switch between light and dark modes anytime. Your eyes, your choice.</p>
+            </div>
+            
+            <div class="theme-previews">
+                <!-- Light Mode Preview -->
+                <div class="theme-preview-card scroll-animate-left" id="lightPreviewCard">
+                    <div class="preview-label">
+                        <i class="fas fa-sun"></i>
+                        Light Mode
+                    </div>
+                    <div class="preview-mockup light-preview">
+                        <div class="preview-content">
+                            <h3>Clean & Crisp</h3>
+                            <p>Perfect for bright environments and daytime productivity. Easy on the eyes with optimal contrast.</p>
+                            <div class="preview-card-sample">
+                                <strong style="color: #1D1D1F;">Task Management</strong>
+                                <p style="color: #6E6E73; margin: 8px 0;">Organize your work with clarity and precision.</p>
+                            </div>
+                            <button class="preview-button" onclick="setTheme('light')">
+                                <i class="fas fa-check"></i>
+                                Activate Light Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dark Mode Preview -->
+                <div class="theme-preview-card scroll-animate-right" id="darkPreviewCard">
+                    <div class="preview-label">
+                        <i class="fas fa-moon"></i>
+                        Dark Mode
+                    </div>
+                    <div class="preview-mockup dark-preview">
+                        <div class="preview-content">
+                            <h3>Sleek & Modern</h3>
+                            <p>Reduce eye strain in low-light conditions. Save battery life on OLED screens while looking stunning.</p>
+                            <div class="preview-card-sample">
+                                <strong style="color: #FFFFFF;">Task Management</strong>
+                                <p style="color: #98989D; margin: 8px 0;">Organize your work with clarity and precision.</p>
+                            </div>
+                            <button class="preview-button" onclick="setTheme('dark')">
+                                <i class="fas fa-check"></i>
+                                Activate Dark Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="faq-container">
+        <div class="faq-header">
+            <h1>Frequently Asked Questions</h1>
+            <p>Everything you need to know about our project management tool</p>
+        </div>
+
+        <div class="faq-list">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I use this tool if my team works remotely across different time zones?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, absolutely. The platform is built specifically for distributed teams with real-time notifications, asynchronous collaboration features and mobile access so your team stays connected across any time zone. Team members receive instant updates on task changes and deadlines, ensuring seamless coordination without requiring everyone to be online simultaneously.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How does the tool handle task dependencies and prevent bottlenecks in complex projects?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The tool allows you to set up task dependencies, clearly defining which tasks must be completed before others can begin. Visual project timelines help you identify the critical path and potential bottlenecks at a glance. Automated notifications alert team members when predecessor tasks are completed, keeping work flowing smoothly without manual follow ups.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What level of technical knowledge do I need to set up and use this platform effectively?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Zero technical expertise required. The interface is intuitive and designed for quick onboarding most users are productive within minutes. Basic features like task creation, assignments and progress tracking are straightforward, while advanced functionality (integrations, API access, custom reporting) is available for technical users who need it.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Does this actually make me more productive, or will I just spend all my time managing the tool itself?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The tool is designed for speed and simplicity. Quic task entry, automated notifications and minimal setup mean you spend seconds logging tasks not hours organizing them. Unlike complex systems requiring constant maintenance, this platform focuses on helping you capture work fast and get back to actually doing it.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>I'm looking for resource management software – why should I choose Quictask.app?</h3>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our resource management capabilities go beyond simple scheduling. Quictask.app provides real-time capacity planning, workload balancing, skill-based allocation and utilization tracking. You'll get complete visibility into team availability, prevent burnout and optimize resource allocation across all projects - all within the same platform you use for project management.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section with AJAX Waitlist Form -->
+    <section class="cta-section" id="waitlist">
+        <div class="cta-content scroll-animate-scale">
+            <h2>Join the Future of Productivity</h2>
+            <p>Be among the first to experience the next generation of workflow automation</p>
+            <form class="waitlist-form" id="waitlistForm">
+                <input 
+                    type="email" 
+                    id="waitlistEmail" 
+                    name="email"
+                    placeholder="Enter your email address" 
+                    required
+                    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                    >
+                    <button type="submit" id="waitlistBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        <div class="loading-spinner"></div>
+                        <span>Join the Moment</span>
+                    </button>
+                </form>
+                <div class="form-error" id="waitlistError"></div>
+            </div>
+        </section>
+    
+        <!-- Success Message Popup -->
+        <div class="success-backdrop" id="successBackdrop"></div>
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Welcome Aboard! 🎉</h3>
+            <p>Thank you for joining our waitlist! We've sent a confirmation email to your inbox. Get ready to transform your productivity with Quic Task!</p>
+            <button class="btn-close" onclick="closeSuccessMessage()">Got it!</button>
+        </div>
+    
+        <!-- Footer -->
+<footer>
+    <div class="footer-content scroll-animate">
+        <div class="footer-grid">
+            <!-- Company Section -->
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a onclick="openModal('aboutModal')">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a onclick="openModal('blogModal')">Blog</a></li>                            
+                </ul>
+            </div>
+
+            <!-- Product Section (NEW) -->
+            <div class="footer-section">
+                <h3>Product</h3>
+                <ul class="footer-links">
+                    <li><a href="#time-tracking">Time tracking</a></li>
+                    <li><a href="#manage-projects">Manage projects</a></li>
+                    <li><a href="#task-automation">Task automation</a></li>
+                    <li><a href="#team-collaboration">Team collaboration</a></li>   
+                    <li><a href="#improve-profitability">Improve profitability</a></li>
+                    <li><a href="#integrate-apps">Integrate your apps</a></li>
+                    <li><a href="#reporting-analytics">Reporting & Analytics</a></li>
+                    <li><a href="#resource-report">Resource and report</a></li>
+                </ul>
+            </div>
+
+            <!-- Solutions Section (UNCHANGED) -->
+            <div class="footer-section">
+                <h3>Solutions</h3>
+                <ul class="footer-links">
+                    <ul style="list-style-type:none; padding-left:0; margin-left:0;">
+                        <li><a href="#it-services">IT services</a></li>
+                        <li><a href="#marketing-agency">Marketing agency</a></li>
+                        <li><a href="#consulting-services">Consulting services</a></li>
+                        <li><a href="#marketing-teams">Marketing teams</a></li>
+                        <li><a href="#product-teams">Product teams</a></li>
+                        <li><a href="#professional-services">Professional services</a></li>
+                        <li><a href="#project-planning">Project planning</a></li>
+                        <li><a href="#work-management">Work management</a></li>
+                        <li><a href="#architecture-engineering">Architecture & Engineering</a></li>
+                    </ul>
+                </ul>
+            </div>
+
+            <!-- Support Section -->
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a onclick="openModal('helpModal')">Help Center</a></li>
+                    <li><a onclick="openModal('contactModal')">Contact Us</a></li>
+                    <li><a onclick="openModal('privacyModal')">Privacy Policy</a></li>
+                    <li><a onclick="openModal('termsModal')">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect Section -->
+            <div class="footer-section social-section">
+                <h3>Connect</h3>
+                <div class="social-links">
+                    <a href="https://facebook.com" class="social-link facebook" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com" class="social-link twitter" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://linkedin.com" class="social-link linkedin" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com" class="social-link instagram" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com" class="social-link github" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://youtube.com" class="social-link youtube" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">
+                © 2025 Quic Task. All rights reserved.
+                <span class="beta-badge">BETA VERSION</span>
+            </p>
+            <p class="powered-by">
+                Powered by <a href="https://codematrixz.com" target="_blank" rel="noopener noreferrer">Code Matrixz</a>
+            </p>
+        </div>
+    </div>
+</footer>
+<script src="script.js"></script>
+</body>
+    </html>
+    
